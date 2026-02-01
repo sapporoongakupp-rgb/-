@@ -1,0 +1,444 @@
+import React, { useState, useEffect } from 'react';
+import { Heart, Users, Calendar, MapPin, Mail, Phone, Menu, X, CheckCircle, Smile, Sun, Music, Mic, Palette, BookOpen } from 'lucide-react';
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // スクロール検知
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  const navLinks = [
+    { name: 'ホーム', href: '#home' },
+    { name: '私たちについて', href: '#about' },
+    { name: 'お届けメニュー', href: '#activities' },
+    { name: '活動実績', href: '#news' },
+    { name: 'お問い合わせ', href: '#contact' },
+  ];
+
+  return (
+    <div className="font-sans text-gray-700 bg-orange-50/30 selection:bg-orange-200">
+      
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'}`}>
+        <div className="container mx-auto px-6 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <div className="bg-orange-500 p-2 rounded-full text-white">
+              <Music size={20} fill="currentColor" />
+            </div>
+            <span className={`text-lg md:text-xl lg:text-2xl font-bold tracking-tight ${scrolled ? 'text-gray-800' : 'text-gray-800 md:text-white'} drop-shadow-sm`}>
+              さっぽろ音楽お届け<span className="text-orange-500">プロジェクト</span>
+            </span>
+          </div>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex space-x-8">
+            {navLinks.map((link) => (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                className={`font-medium hover:text-orange-500 transition-colors ${scrolled ? 'text-gray-600' : 'text-white/90 hover:text-white'}`}
+              >
+                {link.name}
+              </a>
+            ))}
+            <a 
+              href="#contact" 
+              className={`px-5 py-2 rounded-full font-bold transition-all transform hover:scale-105 ${scrolled ? 'bg-orange-500 text-white shadow-lg hover:bg-orange-600' : 'bg-white text-orange-500 shadow-lg hover:bg-gray-100'}`}
+            >
+              依頼する（無料）
+            </a>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button onClick={toggleMenu} className="md:hidden text-gray-600 focus:outline-none bg-white/80 p-2 rounded-lg backdrop-blur-sm">
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu Overlay */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 animate-fade-in-down">
+            <div className="flex flex-col py-4 px-6 space-y-4">
+              {navLinks.map((link) => (
+                <a 
+                  key={link.name} 
+                  href={link.href} 
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-gray-600 hover:text-orange-500 font-medium border-b border-gray-50 pb-2"
+                >
+                  {link.name}
+                </a>
+              ))}
+              <a 
+                href="#contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="bg-orange-500 text-white text-center py-3 rounded-lg font-bold shadow-md"
+              >
+                依頼する（無料）
+              </a>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="relative h-[650px] flex items-center justify-center overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80" 
+            alt="音楽演奏の様子" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-900/60 to-purple-900/40 mix-blend-multiply"></div>
+        </div>
+
+        <div className="container mx-auto px-6 relative z-10 text-center md:text-left pt-16">
+          <div className="md:w-3/4 lg:w-2/3 animate-fade-in-up">
+            <span className="inline-block bg-orange-500 text-white px-4 py-1 rounded-full text-sm font-bold mb-4 shadow-md">
+              札幌市内の施設へ無料出張
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 shadow-sm">
+              音楽と笑顔を、<br />
+              あなたの場所へお届けします。
+            </h1>
+            <p className="text-white/95 text-lg md:text-xl mb-8 leading-relaxed font-medium bg-black/10 p-4 rounded-xl backdrop-blur-sm border border-white/10 inline-block">
+              ギター・ウクレレの演奏から、朗読、落語、お絵かき教室まで。<br className="hidden md:block"/>
+              多彩なプログラムで、心躍るひとときを無料でお届けします。
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+              <a href="#contact" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                <Mail size={20} />
+                出張依頼・お問い合わせ
+              </a>
+              <a href="#activities" className="bg-white hover:bg-gray-100 text-gray-800 px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                メニューを見る
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        {/* Decorative Wave at bottom */}
+        <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none rotate-180">
+          <svg className="relative block w-[calc(100%+1.3px)] h-[60px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="fill-orange-50/30"></path>
+          </svg>
+        </div>
+      </section>
+
+      {/* About Us */}
+      <section id="about" className="py-20 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4 flex items-center justify-center gap-3">
+              <Users className="text-orange-500" size={32} />
+              プロジェクトについて
+            </h2>
+            <div className="w-20 h-1 bg-orange-500 mx-auto rounded-full"></div>
+            <p className="mt-6 text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              「さっぽろ音楽お届けプロジェクト」は、それぞれの特技を持つ市民ボランティアが集まり、
+              高齢者施設や保育園、地域のサロンなどへ「楽しみ」をデリバリーする活動です。<br />
+              <strong className="text-orange-600">費用は一切かかりません。</strong>
+              みなさんの笑顔が見たいから、私たちは今日も楽器を持って出かけます。
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <FeatureCard 
+              icon={<Music size={40} className="text-purple-500" />}
+              title="多彩な芸達者たち"
+              description="楽器演奏だけでなく、落語やアートなど、個性豊かなメンバーが在籍。施設のニーズに合わせたプログラムを組むことができます。"
+            />
+            <FeatureCard 
+              icon={<MapPin size={40} className="text-orange-500" />}
+              title="札幌全域へお届け"
+              description="札幌市内であれば、どこでも駆けつけます。機材も持参しますので、ちょっとしたスペースがあれば開催可能です。"
+            />
+            <FeatureCard 
+              icon={<Heart size={40} className="text-pink-500" />}
+              title="完全無料ボランティア"
+              description="謝礼や交通費はいただいておりません。純粋なボランティア活動として、地域貢献と交流を目的としています。"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Activities / Menu */}
+      <section id="activities" className="py-20 bg-orange-50/50">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4 flex items-center justify-center gap-3">
+              <Sun className="text-orange-500" size={32} />
+              お届けメニュー
+            </h2>
+            <div className="w-20 h-1 bg-orange-500 mx-auto rounded-full mb-6"></div>
+            <p className="text-gray-600">以下のプログラムを組み合わせてお届けします。リクエストも大歓迎！</p>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            
+            {/* Music */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 border-t-4 border-orange-400 group">
+              <div className="p-8">
+                <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Music className="text-orange-500" size={32} />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">音楽・演奏</h3>
+                <p className="text-gray-600 mb-6 leading-relaxed text-sm">
+                  懐かしのメロディから童謡まで。生演奏の温かい音色で、会場を包み込みます。みんなで歌う時間も人気です。
+                </p>
+                <ul className="space-y-3">
+                  <ListItem text="ギター弾き語り" />
+                  <ListItem text="ウクレレ演奏" />
+                  <ListItem text="みんなで歌声喫茶" />
+                  <ListItem text="ボイストレーニング体験" />
+                </ul>
+              </div>
+            </div>
+
+            {/* Performance */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 border-t-4 border-purple-400 group">
+              <div className="p-8">
+                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <BookOpen className="text-purple-500" size={32} />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">語り・演芸</h3>
+                <p className="text-gray-600 mb-6 leading-relaxed text-sm">
+                  笑いあり、涙ありの物語の世界へ。プロ顔負けの話術で、お子様からご年配の方まで楽しませます。
+                </p>
+                <ul className="space-y-3">
+                  <ListItem text="朗読・読み聞かせ" />
+                  <ListItem text="落語（らくご）" />
+                  <ListItem text="紙芝居" />
+                  <ListItem text="簡単な手品・漫談" />
+                </ul>
+              </div>
+            </div>
+
+            {/* Art & Workshop */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 border-t-4 border-green-400 group">
+              <div className="p-8">
+                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Palette className="text-green-500" size={32} />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">創作・体験</h3>
+                <p className="text-gray-600 mb-6 leading-relaxed text-sm">
+                  「見る」だけでなく「やってみる」楽しさを。初めてでも安心して参加できる優しいワークショップです。
+                </p>
+                <ul className="space-y-3">
+                  <ListItem text="お絵かき教室" />
+                  <ListItem text="塗り絵ワークショップ" />
+                  <ListItem text="季節の工作" />
+                  <ListItem text="健康体操レク" />
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* News / Schedule */}
+      <section id="news" className="py-20 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-10 border-b border-gray-200 pb-4">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-800 mb-2">活動レポート</h2>
+              <p className="text-gray-500">最近の訪問の様子や、これからの予定です</p>
+            </div>
+            <a href="#" className="text-orange-500 hover:text-orange-600 font-bold mt-4 md:mt-0 flex items-center gap-1">
+              すべて見る &rarr;
+            </a>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <NewsCard 
+              date="2024.05.20"
+              category="訪問報告"
+              title="西区のケアハウスにて落語とウクレレの会を開催！"
+              image="https://images.unsplash.com/photo-1514117445516-2ecfc9c4ec90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            />
+            <NewsCard 
+              date="2024.05.15"
+              category="お知らせ"
+              title="【メンバー募集】絵が得意な方、一緒に活動しませんか？"
+              image="https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            />
+            <NewsCard 
+              date="2024.05.01"
+              category="訪問報告"
+              title="白石区の保育園で「歌とお絵かき」のコラボ授業"
+              image="https://images.unsplash.com/photo-1544816155-12df9643f363?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 bg-gray-50 relative">
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden">
+            <div className="grid md:grid-cols-2">
+              <div className="bg-gray-800 p-10 text-white flex flex-col justify-between">
+                <div>
+                  <h3 className="text-3xl font-bold mb-6">出張依頼・お問い合わせ</h3>
+                  <p className="mb-8 text-gray-300 leading-relaxed">
+                    「うちの施設に来てほしい」「こんなことはできる？」など、まずはお気軽にご相談ください。<br/><br/>
+                    ボランティアへの参加希望の方もこちらからどうぞ！
+                  </p>
+                  
+                  <div className="space-y-6">
+                    <div className="flex items-start gap-4">
+                      <div className="bg-white/10 p-3 rounded-lg">
+                        <Phone size={24} className="text-orange-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-400">お電話</p>
+                        <p className="text-xl font-bold">011-XXX-XXXX</p>
+                        <p className="text-xs text-gray-400">平日 10:00 - 17:00</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="bg-white/10 p-3 rounded-lg">
+                        <Mail size={24} className="text-orange-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-400">メールアドレス</p>
+                        <p className="text-lg font-bold">contact@sapporo-music-project.jp</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-12 pt-8 border-t border-gray-700">
+                  <p className="text-sm text-gray-400">
+                    ※メンバーは全員ボランティアのため、日中は仕事をしております。返信に少々お時間をいただく場合がございます。
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-10">
+                <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); alert('お問い合わせありがとうございます。\n（デモサイトのため送信されません）'); }}>
+                  <div>
+                    <label className="block text-gray-700 text-sm font-bold mb-2">お名前・施設名</label>
+                    <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all" placeholder="例：〇〇老人ホーム 佐藤" required />
+                  </div>
+                  <div>
+                    <label className="block text-gray-700 text-sm font-bold mb-2">ご用件</label>
+                    <select className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all">
+                      <option>出張演奏・イベントの依頼</option>
+                      <option>ボランティアに参加したい</option>
+                      <option>その他のお問い合わせ</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-gray-700 text-sm font-bold mb-2">メッセージ</label>
+                    <textarea className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all h-32 resize-none" placeholder="希望の日程や内容などをご記入ください" required></textarea>
+                  </div>
+                  <button type="submit" className="w-full bg-orange-500 text-white font-bold py-3 rounded-lg hover:bg-orange-600 transition-colors shadow-lg transform active:scale-95">
+                    送信する
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white pt-16 pb-8">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-4 gap-8 mb-12">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center gap-2 mb-4">
+                <Music size={24} className="text-orange-500" fill="#f97316" />
+                <span className="text-xl font-bold">さっぽろ音楽お届けプロジェクト</span>
+              </div>
+              <p className="text-gray-400 leading-relaxed mb-6 max-w-sm">
+                音楽、アート、演芸を通じて、札幌の地域社会に彩りと笑顔をお届けします。
+                完全無料の市民ボランティア活動です。
+              </p>
+              <div className="flex gap-4">
+                <SocialIcon label="Instagram" />
+                <SocialIcon label="Facebook" />
+                <SocialIcon label="Twitter" />
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-bold mb-6 border-b border-gray-700 pb-2 inline-block">対応エリア</h4>
+              <ul className="space-y-3 text-gray-400">
+                <li>札幌市全区</li>
+                <li>（中央・北・東・白石・厚別・豊平・清田・南・西・手稲）</li>
+                <li>近郊エリア（要相談）</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-bold mb-6 border-b border-gray-700 pb-2 inline-block">サイトマップ</h4>
+              <ul className="space-y-3">
+                <li><a href="#home" className="text-gray-400 hover:text-orange-500 transition-colors">ホーム</a></li>
+                <li><a href="#activities" className="text-gray-400 hover:text-orange-500 transition-colors">お届けメニュー</a></li>
+                <li><a href="#contact" className="text-gray-400 hover:text-orange-500 transition-colors">ご依頼・相談</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+            &copy; {new Date().getFullYear()} Sapporo Music Delivery Project. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+// Sub-components
+const FeatureCard = ({ icon, title, description }) => (
+  <div className="bg-gray-50 p-8 rounded-2xl text-center hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-orange-100">
+    <div className="bg-white p-4 rounded-full inline-block mb-6 shadow-sm">
+      {icon}
+    </div>
+    <h3 className="text-xl font-bold text-gray-800 mb-4">{title}</h3>
+    <p className="text-gray-600 leading-relaxed">{description}</p>
+  </div>
+);
+
+const ListItem = ({ text }) => (
+  <li className="flex items-start gap-3 text-gray-700">
+    <CheckCircle size={20} className="text-orange-500 shrink-0 mt-0.5" />
+    <span>{text}</span>
+  </li>
+);
+
+const NewsCard = ({ date, category, title, image }) => (
+  <div className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden group cursor-pointer border border-gray-100">
+    <div className="h-48 overflow-hidden">
+      <img src={image} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+    </div>
+    <div className="p-5">
+      <div className="flex items-center gap-3 text-sm mb-3">
+        <span className="text-gray-400 flex items-center gap-1"><Calendar size={14} /> {date}</span>
+        <span className="bg-orange-100 text-orange-600 px-2 py-0.5 rounded text-xs font-bold">{category}</span>
+      </div>
+      <h3 className="font-bold text-gray-800 line-clamp-2 group-hover:text-orange-500 transition-colors">{title}</h3>
+    </div>
+  </div>
+);
+
+const SocialIcon = ({ label }) => (
+  <div className="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer" title={label}>
+    <span className="text-xs font-bold">{label[0]}</span>
+  </div>
+);
+
+export default App;
